@@ -71,11 +71,9 @@ def test_single(
     tot = torch.sum(qat, -1)
 
     assert qat.dtype == energy.dtype == dtype
-    torch.testing.assert_close(
-        tot.cpu(), total_charge.cpu(), rtol=0.0, atol=1e-6
-    )
-    torch.testing.assert_close(qat.cpu(), qref.cpu(), rtol=0.0, atol=tol)
-    torch.testing.assert_close(energy.cpu(), eref.cpu(), rtol=0.0, atol=tol)
+    torch.testing.assert_close(tot, total_charge, rtol=0.0, atol=1e-6)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
+    torch.testing.assert_close(energy, eref, rtol=0.0, atol=tol)
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
@@ -102,11 +100,9 @@ def test_single_with_cn(dtype: torch.dtype, name: str) -> None:
     tot = torch.sum(qat, -1)
 
     assert qat.dtype == energy.dtype == dtype
-    torch.testing.assert_close(
-        tot.cpu(), total_charge.cpu(), rtol=0.0, atol=1e-6
-    )
-    torch.testing.assert_close(qat.cpu(), qref.cpu(), rtol=0.0, atol=tol)
-    torch.testing.assert_close(energy.cpu(), eref.cpu(), rtol=0.0, atol=tol)
+    torch.testing.assert_close(tot, total_charge, rtol=0.0, atol=1e-6)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
+    torch.testing.assert_close(energy, eref, rtol=0.0, atol=tol)
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
@@ -160,11 +156,9 @@ def test_ghost(
     tot = torch.sum(qat, -1)
 
     assert qat.dtype == energy.dtype == dtype
-    torch.testing.assert_close(
-        tot.cpu(), total_charge.cpu(), rtol=0.0, atol=1e-6
-    )
-    torch.testing.assert_close(qat.cpu(), qref.cpu(), rtol=0.0, atol=tol)
-    torch.testing.assert_close(energy.cpu(), eref.cpu(), rtol=0.0, atol=tol)
+    torch.testing.assert_close(tot, total_charge, rtol=0.0, atol=1e-6)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
+    torch.testing.assert_close(energy, eref, rtol=0.0, atol=tol)
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
@@ -246,11 +240,9 @@ def test_batch(
     tot = torch.sum(qat, -1).view(-1, 1)
 
     assert qat.dtype == energy.dtype == dtype
-    torch.testing.assert_close(
-        tot.cpu(), total_charge.cpu(), rtol=0.0, atol=5e-6
-    )
-    torch.testing.assert_close(qat.cpu(), qref.cpu(), rtol=0.0, atol=tol)
-    torch.testing.assert_close(energy.cpu(), eref.cpu(), rtol=0.0, atol=tol)
+    torch.testing.assert_close(tot, total_charge, rtol=0.0, atol=5e-6)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
+    torch.testing.assert_close(energy, eref, rtol=0.0, atol=tol)
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
@@ -270,4 +262,4 @@ def test_linear_no_energy(dtype: torch.dtype) -> None:
     )
     assert isinstance(qat, torch.Tensor)
     assert qat.dtype == dtype
-    torch.testing.assert_close(qat.cpu(), qref.cpu(), rtol=0.0, atol=tol)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)

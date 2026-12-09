@@ -102,11 +102,7 @@ def test_jacobian(dtype: torch.dtype, name: str) -> None:
     jacobian = torch.func.jacrev(f)(structure.positions)
 
     # 1 / 768 element in MB16_43_01 is slightly off
-    torch.testing.assert_close(
-        jacobian.cpu(), ref.cpu(), rtol=0.0, atol=TOL * 10.5
-    )
+    torch.testing.assert_close(jacobian, ref, rtol=0.0, atol=TOL * 10.5)
 
-    torch.testing.assert_close(num.cpu(), ref.cpu(), rtol=0.0, atol=TOL * 10)
-    torch.testing.assert_close(
-        jacobian.cpu(), num.cpu(), rtol=0.0, atol=TOL * 10
-    )
+    torch.testing.assert_close(num, ref, rtol=0.0, atol=TOL * 10)
+    torch.testing.assert_close(jacobian, num, rtol=0.0, atol=TOL * 10)

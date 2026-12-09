@@ -65,7 +65,7 @@ def _energy(structure: Structure, mode: SolveMode) -> Callable:
 
 
 def assert_close(x: Tensor, y: Tensor, tol: float = 1e-9) -> None:
-    torch.testing.assert_close(x.cpu(), y.cpu(), rtol=tol, atol=tol)
+    torch.testing.assert_close(x, y, rtol=tol, atol=tol)
 
 
 @pytest.mark.parametrize("name", SAMPLES)
