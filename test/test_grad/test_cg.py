@@ -65,8 +65,7 @@ def _energy(structure: Structure, mode: SolveMode) -> Callable:
 
 
 def assert_close(x: Tensor, y: Tensor, tol: float = 1e-9) -> None:
-    assert x.shape == y.shape
-    assert pytest.approx(y.cpu(), abs=tol, rel=tol) == x.cpu()
+    torch.testing.assert_close(x, y, rtol=tol, atol=tol)
 
 
 @pytest.mark.parametrize("name", SAMPLES)

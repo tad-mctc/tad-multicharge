@@ -55,7 +55,7 @@ def test_single(dtype: torch.dtype, solve_mode: SolveMode, name: str) -> None:
 
     assert q.dtype == e.dtype == dtype
     assert pytest.approx(ref["total_charge"].item(), abs=tol) == q.sum().item()
-    assert pytest.approx(ref["q"].cpu(), abs=tol) == q.cpu()
+    torch.testing.assert_close(q, ref["q"].to(**dd), rtol=0.0, atol=tol)
     assert pytest.approx(ref["energy"].item(), abs=tol) == e.sum().item()
 
 
@@ -75,7 +75,9 @@ def test_batch(solve_mode: SolveMode) -> None:
     for i, name in enumerate(names):
         ref = samples[name]
         nat = ref["q"].shape[-1]
-        assert pytest.approx(ref["q"].cpu(), abs=tol) == q[i, :nat].cpu()
+        torch.testing.assert_close(
+            q[i, :nat], ref["q"].to(**dd), rtol=0.0, atol=tol
+        )
         assert (q[i, nat:] == 0).all()
         assert pytest.approx(ref["energy"].item(), abs=tol) == e[i].sum().item()
 
@@ -113,7 +115,7 @@ def test_multicharge_unit_tests() -> None:
         **dd,
     )  # fmt: skip
     q = model(get_structure("x23", "cyanamide", **dd))
-    assert pytest.approx(qref.cpu(), abs=1e-12) == q.cpu()
+    torch.testing.assert_close(q, qref, rtol=0.0, atol=1e-12)
 
     eref = torch.tensor(
         [
@@ -129,7 +131,7 @@ def test_multicharge_unit_tests() -> None:
         **dd,
     )  # fmt: skip
     _, e = model(get_structure("x23", "formamide", **dd), return_energy=True)
-    assert pytest.approx(eref.cpu(), abs=1e-6) == e.cpu()
+    torch.testing.assert_close(e, eref, rtol=0.0, atol=1e-6)
 
 
 def test_wrap_invariant() -> None:
@@ -147,8 +149,8 @@ def test_wrap_invariant() -> None:
     q, e = model(structure, return_energy=True)
     q2, e2 = model(moved, return_energy=True)
 
-    assert pytest.approx(q.cpu(), abs=1e-14) == q2.cpu()
-    assert pytest.approx(e.cpu(), abs=1e-14) == e2.cpu()
+    torch.testing.assert_close(q2, q, rtol=0.0, atol=1e-14)
+    torch.testing.assert_close(e2, e, rtol=0.0, atol=1e-14)
 
 
 @pytest.mark.parametrize("name", ["CO2", "ice-vi"])
@@ -176,7 +178,7 @@ def test_supercell(name: str) -> None:
     q, e = model(structure, return_energy=True)
     q2, e2 = model(supercell, return_energy=True)
 
-    assert pytest.approx(q.repeat(2).cpu(), abs=1e-5) == q2.cpu()
+    torch.testing.assert_close(q2, q.repeat(2), rtol=0.0, atol=1e-5)
     assert pytest.approx(2 * e.sum().item(), abs=1e-5) == e2.sum().item()
 
 
@@ -197,6 +199,6 @@ def test_ghost() -> None:
     q, e = model(padded, return_energy=True)
 
     ref = samples["CO2"]
-    assert pytest.approx(ref["q"].cpu(), abs=1e-12) == q[:nat].cpu()
+    torch.testing.assert_close(q[:nat], ref["q"].to(**dd), rtol=0.0, atol=1e-12)
     assert (q[nat:] == 0).all() and (e[nat:] == 0).all()
     assert pytest.approx(ref["energy"].item(), abs=1e-12) == e.sum().item()

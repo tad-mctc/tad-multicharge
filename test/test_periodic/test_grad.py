@@ -65,7 +65,7 @@ def test_gradient(name: str) -> None:
 
     e = energy(structure.replace(positions=positions))
     (grad,) = torch.autograd.grad(e, positions)
-    assert pytest.approx(ref.cpu(), abs=1e-12) == grad.cpu()
+    torch.testing.assert_close(grad, ref.to(**dd), rtol=0.0, atol=1e-12)
 
 
 def _virial(structure: Structure) -> Tensor:
@@ -106,7 +106,7 @@ def test_virial(name: str) -> None:
                 )
             numerical[a, b] = (strained[0] - strained[1]) / (2 * step)
 
-    assert pytest.approx(numerical.cpu(), rel=1e-7, abs=1e-9) == sigma.cpu()
+    torch.testing.assert_close(sigma, numerical, rtol=1e-7, atol=1e-9)
 
 
 def _gradchecker(

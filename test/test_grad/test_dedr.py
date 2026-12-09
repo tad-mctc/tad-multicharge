@@ -96,7 +96,7 @@ def run_jacobian(dtype: torch.dtype, name: str, atol: float) -> None:
 
     jacobian = torch.func.jacrev(f)(structure.positions)
 
-    assert pytest.approx(num.cpu(), abs=atol) == jacobian.cpu()
+    torch.testing.assert_close(jacobian, num, rtol=0.0, atol=atol)
 
 
 @pytest.mark.grad
