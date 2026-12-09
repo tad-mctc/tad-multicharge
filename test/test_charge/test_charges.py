@@ -71,9 +71,9 @@ def test_single(
     tot = torch.sum(qat, -1)
 
     assert qat.dtype == energy.dtype == dtype
-    assert pytest.approx(total_charge.cpu(), abs=1e-6) == tot.cpu()
-    assert pytest.approx(qref.cpu(), abs=tol) == qat.cpu()
-    assert pytest.approx(eref.cpu(), abs=tol) == energy.cpu()
+    torch.testing.assert_close(tot, total_charge, rtol=0.0, atol=1e-6)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
+    torch.testing.assert_close(energy, eref, rtol=0.0, atol=tol)
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
@@ -100,9 +100,9 @@ def test_single_with_cn(dtype: torch.dtype, name: str) -> None:
     tot = torch.sum(qat, -1)
 
     assert qat.dtype == energy.dtype == dtype
-    assert pytest.approx(total_charge.cpu(), abs=1e-6) == tot.cpu()
-    assert pytest.approx(qref.cpu(), abs=tol) == qat.cpu()
-    assert pytest.approx(eref.cpu(), abs=tol) == energy.cpu()
+    torch.testing.assert_close(tot, total_charge, rtol=0.0, atol=1e-6)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
+    torch.testing.assert_close(energy, eref, rtol=0.0, atol=tol)
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
@@ -156,9 +156,9 @@ def test_ghost(
     tot = torch.sum(qat, -1)
 
     assert qat.dtype == energy.dtype == dtype
-    assert pytest.approx(total_charge.cpu(), abs=1e-6) == tot.cpu()
-    assert pytest.approx(qref.cpu(), abs=tol) == qat.cpu()
-    assert pytest.approx(eref.cpu(), abs=tol) == energy.cpu()
+    torch.testing.assert_close(tot, total_charge, rtol=0.0, atol=1e-6)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
+    torch.testing.assert_close(energy, eref, rtol=0.0, atol=tol)
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
@@ -240,9 +240,9 @@ def test_batch(
     tot = torch.sum(qat, -1).view(-1, 1)
 
     assert qat.dtype == energy.dtype == dtype
-    assert pytest.approx(total_charge.cpu(), abs=5e-6) == tot.cpu()
-    assert pytest.approx(qref.cpu(), abs=tol) == qat.cpu()
-    assert pytest.approx(eref.cpu(), abs=tol) == energy.cpu()
+    torch.testing.assert_close(tot, total_charge, rtol=0.0, atol=5e-6)
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
+    torch.testing.assert_close(energy, eref, rtol=0.0, atol=tol)
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
@@ -262,4 +262,4 @@ def test_linear_no_energy(dtype: torch.dtype) -> None:
     )
     assert isinstance(qat, torch.Tensor)
     assert qat.dtype == dtype
-    assert pytest.approx(qref.cpu(), abs=tol) == qat.cpu()
+    torch.testing.assert_close(qat, qref, rtol=0.0, atol=tol)
